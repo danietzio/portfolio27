@@ -55,10 +55,6 @@ export const ui = {
     noteHintB: 'pour fermer',
     decimal: ',',
     numberLocale: 'fr-FR',
-
-    toptalTitle: 'TOP 3 % DES TALENTS',
-    toptalBy: 'Certifié par',
-    toptalCta: 'Voir le profil',
   },
   en: {
     navHomeLabel: (name) => `${name} — home`,
@@ -113,9 +109,5 @@ export const ui = {
     noteHintB: 'to close',
     decimal: '.',
     numberLocale: 'en-US',
-
-    toptalTitle: 'TOP 3% TALENT',
-    toptalBy: 'Vetted by',
-    toptalCta: 'View Profile',
   },
 };
