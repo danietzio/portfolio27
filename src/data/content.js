@@ -26,7 +26,7 @@ export const profile = {
   //    plainly. Nothing else competes with it.
   // 2. intro — ONE dense factual paragraph: role, current chapter,
   //    proof. The **words** are the accent keywords.
-  heroStatement: 'I’m Daniyal. I design the product — then I build the **interface**.',
+  heroStatement: 'I’m Dani. I design the product — then I build the **interface**.',
   headline: 'Product Designer & Design Engineer', // fallback if heroStatement is null
   subline: null,
   credential: null, // folded into intro — one paragraph instead of three lines

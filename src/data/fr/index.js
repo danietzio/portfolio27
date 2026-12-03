@@ -19,7 +19,7 @@ import otherWorks from './other-works.js';
 const fr = {
   profile: {
     role: 'Product Designer',
-    heroStatement: 'Je suis Daniyal. Je conçois le produit — puis je construis **l’interface**.',
+    heroStatement: 'Je suis Dani. Je conçois le produit — puis je construis **l’interface**.',
     headline: 'Product Designer & Design Engineer',
     tagline:
       'Designer depuis 2016, ingénieur de formation — je conçois des produits, puis je les construis au pixel près.',
