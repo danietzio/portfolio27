@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { profile, projects, experience, otherWorks } from '../data/content.js';
+import { useContent, useLang } from '../i18n/LangContext.jsx';
 import ToptalBadge from '../components/ToptalBadge.jsx';
 import './Home.css';
 
@@ -73,6 +73,7 @@ function ShotMedia({ src, alt }) {
 // The popup mounts only while open, so its shots never weigh on
 // the home page; Esc, backdrop, or × closes it.
 function WorkModal({ item, onClose }) {
+  const { t } = useLang();
   useEffect(() => {
     if (!item) return; // only lock scroll while a work is actually open
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -88,7 +89,7 @@ function WorkModal({ item, onClose }) {
   return (
     <div className='ow-modal' onClick={onClose} role='dialog' aria-modal='true' aria-label={item.title}>
       <div className='ow-modal__panel' onClick={(e) => e.stopPropagation()}>
-        <button className='ow-modal__close' onClick={onClose} aria-label='Close'>
+        <button className='ow-modal__close' onClick={onClose} aria-label={t.close}>
           ×
         </button>
         <h3 className='ow-modal__title'>{item.title}</h3>
@@ -111,7 +112,7 @@ function WorkModal({ item, onClose }) {
                       {s.text && <span className='ow-shot__text'>{s.text}</span>}
                     </figcaption>
                   )}
-                  <ShotMedia src={s.src} alt={s.title || `${item.title} — shot ${i + 1}`} />
+                  <ShotMedia src={s.src} alt={s.title || t.shot(item.title, i + 1)} />
                 </figure>
               );
             })}
@@ -122,6 +123,8 @@ function WorkModal({ item, onClose }) {
 }
 
 function OtherWorks() {
+  const { otherWorks } = useContent();
+  const { t } = useLang();
   const [open, setOpen] = useState(null);
   if (!otherWorks?.items?.length) return null;
   return (
@@ -133,11 +136,11 @@ function OtherWorks() {
           <a href='https://dribbble.com/CreativeDannies' target='_blank' rel='noreferrer'>
             Dribbble
           </a>{' '}
-          and{' '}
+          {t.archiveIntroAnd}{' '}
           <a href='https://www.behance.net/CreativeDannies' target='_blank' rel='noreferrer'>
             Behance
           </a>{' '}
-          have more.
+          {t.archiveIntroMore}
         </p>
       )}
       <div className='ow__grid'>
@@ -228,19 +231,20 @@ function DoorVideo({ src }) {
 // the case study's own images. Without a thumb, the door is a
 // clean color field carrying the name and hook.
 function Door({ project, index }) {
+  const { t } = useLang();
   const ref = useInView();
   const company = project.subtitle?.split('•')[0]?.trim() || project.title;
   const isVideo = /\.(mp4|webm)$/i.test(project.thumb || '');
   // cardTheme paints the home card only (the case study keeps its own
   // theme); inline vars beat CSS class overrides, so this is the one
   // place a card's color can actually be changed.
-  const t = project.cardTheme || project.theme;
-  const paint = t
+  const th = project.cardTheme || project.theme;
+  const paint = th
     ? {
-        '--door-bg': t['--bg'],
-        '--door-ink': t['--ink'],
-        '--door-ink-soft': t['--ink-soft'],
-        '--door-accent': t['--accent'],
+        '--door-bg': th['--bg'],
+        '--door-ink': th['--ink'],
+        '--door-ink-soft': th['--ink-soft'],
+        '--door-accent': th['--accent'],
       }
     : undefined;
 
@@ -253,7 +257,7 @@ function Door({ project, index }) {
         to={`/projects/${project.slug}`}
         className={`door door--img door--${project.slug}`}
         style={{ ...paint, '--door-delay': `${(index % 2) * 110}ms` }}
-        aria-label={`${company} — read the case study`}
+        aria-label={t.readCaseStudy(company)}
         onPointerMove={trackPointer}
         onPointerLeave={resetPointer}
       >
@@ -284,12 +288,14 @@ function Door({ project, index }) {
       to={`/projects/${project.slug}`}
       className={`door door--${project.slug}`}
       style={{ ...paint, '--door-delay': `${(index % 2) * 110}ms` }}
-      aria-label={`${company} — read the case study`}
+      aria-label={t.readCaseStudy(company)}
     />
   );
 }
 
 export default function Home() {
+  const { profile, projects, experience } = useContent();
+  const { t } = useLang();
   // the scroll hint lives until the person actually scrolls
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -300,9 +306,9 @@ export default function Home() {
   }, []);
 
   const links = [
-    profile.email && { label: 'Email', url: `mailto:${profile.email}` },
+    profile.email && { label: t.linkEmail, url: `mailto:${profile.email}` },
     ...(profile.social || []),
-    profile.resumeUrl && { label: 'Resume', url: profile.resumeUrl },
+    profile.resumeUrl && { label: t.linkResume, url: profile.resumeUrl },
   ].filter(Boolean);
 
   return (
@@ -362,14 +368,14 @@ export default function Home() {
           document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
         }}
       >
-        Selected work
+        {t.scrollHint}
         <span className='hero__scroll-arrow' aria-hidden='true'>
           ↓
         </span>
       </a>
 
       {/* ── The work: each project is a door into its own world ── */}
-      <section className='doors' id='work' aria-label='Case studies'>
+      <section className='doors' id='work' aria-label={t.caseStudies}>
         {projects.map((p, i) => (
           <Door project={p} index={i} key={p.slug} />
         ))}
@@ -379,8 +385,8 @@ export default function Home() {
       {/* ── Archive: everything else, one grid, popups on click ── */}
       <OtherWorks />
 
-      <section className='xp' aria-label='Experience'>
-        <h2 className='xp__title'>Experience</h2>
+      <section className='xp' aria-label={t.experience}>
+        <h2 className='xp__title'>{t.experience}</h2>
         <ol className='xp__list'>
           {experience.map((e) => {
             const body = (

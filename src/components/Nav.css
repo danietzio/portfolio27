@@ -140,3 +140,48 @@
 .nav__links a.nav__cta:hover .nav__cta-icon {
   opacity: 1;
 }
+
+/* ── FR / EN switch: two small letters, the active one inked ── */
+.nav__links {
+  align-items: center;
+}
+.nav__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.nav__lang button {
+  font: inherit;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  padding: 4px 5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color 0.18s ease;
+}
+.nav__lang button + button::before {
+  content: '/';
+  margin-right: 7px;
+  color: var(--line);
+  pointer-events: none;
+}
+.nav__lang button:hover {
+  color: var(--ink);
+}
+.nav__lang button.is-active {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: default;
+}
+.nav__lang button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .nav__links {
+    gap: 18px;
+  }
+}

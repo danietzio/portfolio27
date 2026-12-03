@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { profile, nowStatus } from '../data/content.js'
+import { useContent, useLang } from '../i18n/LangContext.jsx'
 import './Footer.css'
 
 // "Right now" — a living status line, computed from PARIS time
@@ -9,6 +9,8 @@ import './Footer.css'
 // The line rises in when the footer scrolls into view, and a
 // blinking caret makes it read as being written this second.
 function RightNow() {
+  const { nowStatus } = useContent()
+  const { t } = useLang()
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -40,14 +42,15 @@ function RightNow() {
   if (!line) return null
   return (
     <p className="footer__now" ref={ref}>
-      <span className="footer__now-label">Right now</span>
-      <span className="footer__now-text">probably {line.text}</span>
+      <span className="footer__now-label">{t.rightNow}</span>
+      <span className="footer__now-text">{t.probably} {line.text}</span>
       <span className="footer__now-tz">{String(hour).padStart(2, '0')}h · Paris</span>
     </p>
   )
 }
 
 export default function Footer() {
+  const { profile } = useContent()
   return (
     <footer className="footer">
       <div className="footer__inner">

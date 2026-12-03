@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { profile } from '../data/content.js';
+import { useContent } from '../i18n/LangContext.jsx';
 import './Loader.css';
 
 // Opening screen: the name rises letter by letter over the bare
@@ -7,6 +7,7 @@ import './Loader.css';
 // the hero (whose own animations wait for it). Shows once per
 // session; never on touch-slow revisits.
 export default function Loader() {
+  const { profile } = useContent();
   const [phase, setPhase] = useState(() =>
     sessionStorage.getItem('dnb-seen') ? 'done' : 'loading'
   );

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { about, fun, aboutPhotos } from '../data/content.js';
+import { useContent } from '../i18n/LangContext.jsx';
 import './Prose.css';
 
 // same loading shimmer as everywhere else (.media-ld)
@@ -16,6 +16,7 @@ function AboutPhoto({ photo }) {
 }
 
 export default function About() {
+  const { about, fun, aboutPhotos } = useContent();
   return (
     <div className='page prose about'>
       <h1 className='prose__heading'>{about.heading}</h1>

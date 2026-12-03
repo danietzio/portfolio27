@@ -1,6 +1,6 @@
 import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { projects } from '../data/content.js';
+import { useContent, useLang } from '../i18n/LangContext.jsx';
 import './ProjectDetail.css';
 
 /* ── hooks ─────────────────────────────────────────────────── */
@@ -100,6 +100,7 @@ function Rich({ text }) {
 // Parses a metric like "100%", "334", "15k", "2 → 4.3" and
 // animates its last number when scrolled into view.
 function MetricValue({ value, inView }) {
+  const { t } = useLang();
   const match = String(value).match(/^(.*?)([\d.]+)([^\d.]*)$/);
   const target = match ? parseFloat(match[2]) : null;
   const decimals = match && match[2].includes('.') ? match[2].split('.')[1].length : 0;
@@ -108,8 +109,8 @@ function MetricValue({ value, inView }) {
   return (
     <>
       {match[1]}
-      {n.toFixed(decimals)}
-      {match[3]}
+      {n.toFixed(decimals).replace('.', t.decimal)}
+      {t.decimal === ',' && match[3].startsWith('%') ? '\u202F' + match[3] : match[3]}
     </>
   );
 }
@@ -137,8 +138,9 @@ const STAR = 'M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.5L12 16.9 6.1 20l1.3-6.5L2.5 9l6
 // A row of stars; each star fills exactly its own fraction of
 // `value` (gaps no longer distort the fill).
 function StarRow({ value, outOf = 5 }) {
+  const { t } = useLang();
   return (
-    <div className='stars' role='img' aria-label={`${value} out of ${outOf} stars`}>
+    <div className='stars' role='img' aria-label={t.starsLabel(value, outOf)}>
       {Array.from({ length: outOf }).map((_, i) => {
         const fill = Math.max(0, Math.min(1, value - i)) * 100;
         return (
@@ -161,6 +163,7 @@ function StarRow({ value, outOf = 5 }) {
 // Before/after star rating: the old score sits dimmed above the
 // new one, which counts up and fills when scrolled into view.
 function RatingImpact({ impact }) {
+  const { t } = useLang();
   const [ref, inView] = useInView(0.5);
   const value = useCountUpFloat(impact.to, inView, 1600, impact.from);
   return (
@@ -171,14 +174,14 @@ function RatingImpact({ impact }) {
       </div>
       <div className='impact__figure'>
         <div className='rating-row rating-row--before'>
-          <span className='rating-row__num'>{impact.from.toFixed(1)}</span>
+          <span className='rating-row__num'>{impact.from.toFixed(1).replace('.', t.decimal)}</span>
           <StarRow value={inView ? impact.from : 0} outOf={impact.outOf || 5} />
-          <span className='rating-row__tag'>before</span>
+          <span className='rating-row__tag'>{t.before}</span>
         </div>
         <div className='rating-row'>
-          <span className='rating-row__num'>{value.toFixed(1)}</span>
+          <span className='rating-row__num'>{value.toFixed(1).replace('.', t.decimal)}</span>
           <StarRow value={value} outOf={impact.outOf || 5} />
-          <span className='rating-row__tag'>after</span>
+          <span className='rating-row__tag'>{t.after}</span>
         </div>
       </div>
     </div>
@@ -187,6 +190,7 @@ function RatingImpact({ impact }) {
 
 // Peak-players counter: a dot field fills in as the number counts up.
 function PeakImpact({ impact }) {
+  const { t } = useLang();
   const [ref, inView] = useInView(0.5);
   const value = useCountUpFloat(impact.value, inView, 1800);
   const DOTS = 120; // each dot ≈ value/120 players
@@ -199,7 +203,7 @@ function PeakImpact({ impact }) {
       </div>
       <div className='impact__figure'>
         <span className='impact__value'>
-          {Math.round(value).toLocaleString('en-US')}
+          {Math.round(value).toLocaleString(t.numberLocale)}
         </span>
         <div className='dots' aria-hidden='true'>
           {Array.from({ length: DOTS }).map((_, i) => (
@@ -232,6 +236,7 @@ function PageGlow() {
 const LightboxContext = createContext(() => {});
 
 function Lightbox({ item, onClose }) {
+  const { t } = useLang();
   useEffect(() => {
     if (!item) return;
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -253,7 +258,7 @@ function Lightbox({ item, onClose }) {
         <img src={item.src} alt={item.caption || ''} />
       )}
       {item.caption && <p className='lightbox__caption'>{item.caption}</p>}
-      <button className='lightbox__close' onClick={onClose} aria-label='Close'>
+      <button className='lightbox__close' onClick={onClose} aria-label={t.close}>
         ×
       </button>
     </div>
@@ -297,6 +302,7 @@ function ScrollVideo({ src, label, onReady }) {
 }
 
 function Media({ image, plain = false }) {
+  const { t } = useLang();
   const openLightbox = useContext(LightboxContext);
   const [failed, setFailed] = useState(false);
   // shimmer until the media has real pixels (see .media-ld)
@@ -307,7 +313,7 @@ function Media({ image, plain = false }) {
       type='button'
       className={`zoomable media-ld${loaded ? ' is-loaded' : ''}`}
       onClick={() => openLightbox(image)}
-      aria-label={`Enlarge: ${image.caption || 'design'}`}
+      aria-label={t.enlarge(image.caption)}
     >
       {isVideo ? (
         <ScrollVideo src={image.src} label={image.caption || ''} onReady={() => setLoaded(true)} />
@@ -458,11 +464,12 @@ function SectionTitle({ lead, rest }) {
 
 // Problem / Opportunity / Solution — text only, three tinted cards.
 function POS({ pos }) {
+  const { t } = useLang();
   if (!pos) return null;
   const cells = [
-    { label: 'The problem', text: pos.problem },
-    { label: 'The opportunity', text: pos.opportunity },
-    { label: 'The solution', text: pos.solution },
+    { label: t.problem, text: pos.problem },
+    { label: t.opportunity, text: pos.opportunity },
+    { label: t.solution, text: pos.solution },
   ];
   return (
     <div className='pos-grid'>
@@ -546,12 +553,15 @@ function ResultCounter({ result }) {
 
 /* ── nav ───────────────────────────────────────────────────── */
 
-const sectionNoun = (nav, active) => {
+// The overview pill reads as "this project"; any other section by
+// its label. Matched by id, so it works in every language.
+const sectionNoun = (nav, active, t) => {
   const label = nav.find((n) => n.id === active)?.label || '';
-  return /^overview$/i.test(label) ? 'this project' : label;
+  return active === 'overview' ? t.thisProject : t.sectionNoun(label);
 };
 
 function PillNav({ nav, noteIds = [] }) {
+  const { t } = useLang();
   const [active, setActive] = useState(nav[0]?.id);
   const navRef = useRef(null);
   const [flash, setFlash] = useState(false);
@@ -644,14 +654,14 @@ function PillNav({ nav, noteIds = [] }) {
           .join(' ')}
         aria-hidden='true'
       >
-        <span>press</span>
+        <span>{t.keyPress}</span>
         <kbd>D</kbd>
-        <span>for the decisions behind</span>
+        <span>{t.keyFor}</span>
         <span className='key-hint__section' key={active}>
-          {sectionNoun(nav, active)}
+          {sectionNoun(nav, active, t)}
         </span>
       </div>
-      <nav className='pill-nav' aria-label='Case study sections' ref={navRef}>
+      <nav className='pill-nav' aria-label={t.caseSections} ref={navRef}>
       {nav.map(({ id, label }) => (
         <a key={id} href={`#${id}`} className={active === id ? 'is-active' : ''}>
           {label}
@@ -667,6 +677,7 @@ function PillNav({ nav, noteIds = [] }) {
 // Press D anywhere: a big-type note explains why the section
 // you're reading is designed the way it is. D or Esc closes it.
 function DesignNote({ project }) {
+  const { t } = useLang();
   const [note, setNote] = useState(null);
 
   useEffect(() => {
@@ -676,8 +687,8 @@ function DesignNote({ project }) {
         return;
       }
       if (e.key.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const el = e.target;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
       setNote((cur) => {
         if (cur) return null;
         const s = project.sections;
@@ -693,24 +704,23 @@ function DesignNote({ project }) {
         const sec = pool.find((x) => x.id === id);
         const text = sec?.rationale;
         if (!text) return null;
-        const rawLabel = navItems.find((n) => n.id === id)?.label || '';
-        return { label: /^overview$/i.test(rawLabel) ? 'this project' : rawLabel, text };
+        return { label: sectionNoun(navItems, id, t), text };
       });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project]);
+  }, [project, t]);
 
   if (!note) return null;
   return (
     <div className='design-note' onClick={() => setNote(null)} role='dialog' aria-modal='true'>
       <div className='design-note__inner'>
-        <p className='design-note__eyebrow'>Decisions behind {note.label}</p>
+        <p className='design-note__eyebrow'>{t.decisionsBehind(note.label)}</p>
         <p className='design-note__text'>
           <Typewriter text={note.text} />
         </p>
         <p className='design-note__hint'>
-          every section has its own note — <kbd>D</kbd> or <kbd>Esc</kbd> to close
+          {t.noteHintA} <kbd>D</kbd> {t.noteHintOr} <kbd>Esc</kbd> {t.noteHintB}
         </p>
       </div>
     </div>
@@ -798,10 +808,11 @@ function TestimonialQuote({ text }) {
 }
 
 function Testimonials({ items }) {
+  const { t } = useLang();
   if (!items?.length) return null;
   return (
-    <section className='tst' aria-label='Recommendations'>
-      <p className='case-section__eyebrow'>In their words</p>
+    <section className='tst' aria-label={t.recommendations}>
+      <p className='case-section__eyebrow'>{t.inTheirWords}</p>
       {items.map((t) => (
         <figure className='tst__item' key={t.name}>
           <TestimonialQuote text={t.quote} />
@@ -820,6 +831,8 @@ function Testimonials({ items }) {
 }
 
 export default function ProjectDetail() {
+  const { projects } = useContent();
+  const { t } = useLang();
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
   const [lightboxItem, setLightboxItem] = useState(null);
@@ -867,7 +880,7 @@ export default function ProjectDetail() {
     <article className={`page project-detail project--${project.slug}`}>
       {project.theme && <PageGlow />}
       <Link to='/' className='link-underline project-detail__back'>
-        ← Back to work
+        {t.backToWork}
       </Link>
 
       <header className='project-detail__header'>
@@ -879,19 +892,19 @@ export default function ProjectDetail() {
       {project.role && (
         <dl className='project-detail__meta'>
           <div>
-            <dt>Role</dt>
+            <dt>{t.metaRole}</dt>
             <dd>{project.role}</dd>
           </div>
           <div>
-            <dt>Team</dt>
+            <dt>{t.metaTeam}</dt>
             <dd>{project.team}</dd>
           </div>
           <div>
-            <dt>Tools</dt>
+            <dt>{t.metaTools}</dt>
             <dd>{project.tools}</dd>
           </div>
           <div>
-            <dt>Status</dt>
+            <dt>{t.metaStatus}</dt>
             <dd>{project.tag}</dd>
           </div>
         </dl>
@@ -1067,7 +1080,7 @@ export default function ProjectDetail() {
 
           {/* ══ REFLECTION ══ */}
           <section className='case-section case-section--reflection' id={s.reflection.id}>
-            <p className='case-section__eyebrow'>Reflection</p>
+            <p className='case-section__eyebrow'>{t.reflection}</p>
             <h2>{s.reflection.title}</h2>
             <p>
               <Rich text={s.reflection.text} />
