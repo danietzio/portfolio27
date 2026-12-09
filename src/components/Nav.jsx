@@ -9,12 +9,14 @@ export default function Nav() {
   // Hide while scrolling down (give the page the full viewport),
   // reappear on the first scroll up — or near the top.
   const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       const goingDown = y > lastY;
       setHidden(goingDown && y > 140);
+      setScrolled(y > 8);
       lastY = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -22,7 +24,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`nav${hidden ? ' nav--hidden' : ''}`}>
+    <header className={`nav${hidden ? ' nav--hidden' : ''}${scrolled ? ' nav--scrolled' : ''}`}>
       <div className='nav__inner'>
         <NavLink to='/' className='nav__home' aria-label={t.navHomeLabel(profile.name)}>
           {profile.logo ? (

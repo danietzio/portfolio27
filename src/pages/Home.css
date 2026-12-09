@@ -11,17 +11,18 @@
    ═════════════════════════════════════════════════════════════ */
 
 /* the one accent for highlighted words — change it here.
-   Deep raspberry, ~5:1 contrast on the cream background. */
+   Blue, readable on the dark paper. */
 .home {
-  --hi: #c01d5c;
+  --hi: var(--blue);
   --home-max: 1320px; /* the home page's own column width */
 }
 
-/* widen + center the home column; gutters stay comfortable */
+/* the home column is the nav's column: same width, same gutters,
+   so the photo, text and cards line up with the logo */
 .page.home {
-  max-width: var(--home-max);
+  max-width: 960px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 48px);
+  padding-inline: var(--gutter);
 }
 
 /* ═══ Hero: statement left, portrait right, same floor line ═══ */
@@ -128,7 +129,7 @@
   border-radius: 999px;
   background: var(--ink);
   /* the site's background token is --paper (not --bg) — fall back safely */
-  color: var(--paper, var(--bg, #fff));
+  color: var(--paper, var(--bg, var(--paper)));
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -210,10 +211,11 @@
 /* ── Load choreography: statement words rise, the rest fades up ── */
 .wr {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  /* clip-path, not overflow:hidden — an overflow-hidden inline-block
+     aligns by its box bottom, so two fonts with different descenders
+     land on different baselines. clip-path keeps the real baseline. */
+  vertical-align: baseline;
+  clip-path: inset(-0.25em -0.2em -0.3em -0.2em);
 }
 .wr__in {
   display: inline-block;
@@ -338,8 +340,8 @@
   background: linear-gradient(
     180deg,
     transparent 30%,
-    color-mix(in srgb, var(--door-bg, var(--bg, #fff)) 55%, transparent) 72%,
-    color-mix(in srgb, var(--door-bg, var(--bg, #fff)) 92%, transparent) 100%
+    color-mix(in srgb, var(--door-bg, var(--bg, var(--paper))) 55%, transparent) 72%,
+    color-mix(in srgb, var(--door-bg, var(--bg, var(--paper))) 92%, transparent) 100%
   );
 }
 .door__content {
@@ -623,7 +625,7 @@ a.xp__link:focus-visible .xp__company {
   width: min(860px, 100%);
   max-height: 88vh;
   overflow-y: auto;
-  background: var(--paper, var(--bg, #fff));
+  background: var(--paper, var(--bg, var(--paper)));
   border-radius: 16px;
   padding: clamp(24px, 4vw, 44px);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
@@ -1012,7 +1014,7 @@ a.xp__link:focus-visible .xp__company {
   position: relative;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(100deg, #eceae3 40%, #f7f5f0 50%, #eceae3 60%);
+  background: linear-gradient(100deg, var(--accent-soft) 40%, var(--line) 50%, var(--accent-soft) 60%);
   background-size: 200% 100%;
   animation: shot-shimmer 1.3s linear infinite;
   min-height: clamp(140px, 24vh, 260px);
@@ -1042,7 +1044,7 @@ a.xp__link:focus-visible .xp__company {
 @media (prefers-reduced-motion: reduce) {
   .ow-shot__media {
     animation: none;
-    background: #eceae3;
+    background: var(--accent-soft);
   }
 }
 
@@ -1082,4 +1084,211 @@ a.xp__link:focus-visible .xp__company {
     height: 100%;
     object-fit: cover;
   }
+}
+
+/* ═══ Intro (William-style) ══════════════════════════════════════
+   Avatar, four plain lines, quiet underlined links, then tabs.
+   ════════════════════════════════════════════════════════════ */
+.intro {
+  max-width: 720px;
+  padding: clamp(56px, 11vh, 120px) 0 clamp(40px, 7vh, 72px);
+}
+.intro__avatar {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 18px 0 30px; /* room for the head above the disc */
+}
+/* blue disc with a faint dot grid and a soft inner light */
+.intro__disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28), transparent 55%),
+    radial-gradient(color-mix(in srgb, var(--blue-deep) 70%, transparent) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--blue);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* the photo steps out of the disc: clipped round at the bottom only */
+.intro__avatar img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 0;
+  height: 132%;
+  object-fit: cover;
+  object-position: 50% 0;
+  clip-path: inset(0 0 0 0 round 0 0 999px 999px);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.intro__avatar:hover img {
+  transform: translateY(-5px) rotate(-3deg);
+}
+.intro__avatar:hover .intro__disc {
+  transform: scale(1.06);
+}
+
+.intro__line {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.intro__line:first-child {
+  color: var(--ink);
+}
+.intro__line a,
+.intro__links a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--blue) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.2s ease;
+}
+.intro__line a:hover,
+.intro__links a:hover {
+  color: var(--blue);
+  text-decoration-color: var(--blue);
+}
+.intro__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+.intro__links a {
+  text-decoration-color: transparent;
+  color: var(--ink-soft);
+}
+.intro__links a:hover {
+  color: var(--ink);
+}
+
+/* load-in: each line settles up from a soft blur, one after another */
+.intro__in {
+  animation: intro-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards;
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+/* ── tabs: a segmented control, sliding pill under the active one ── */
+.tabs {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 36px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+.tabs__pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), width 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.tabs__tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 500 1.05rem / 1.2 var(--font-body);
+  white-space: nowrap;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.tabs__tab:hover {
+  color: var(--ink);
+}
+.tabs__tab.is-active {
+  color: #0a0f24;
+}
+.tabs__count {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+.tabs__panel {
+  animation: intro-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+/* the tab names the section, so the panels drop their own headings */
+.tabs__panel .ow__title,
+.tabs__panel.xp .xp__title {
+  display: none;
+}
+.tabs__panel.xp,
+.tabs__panel .ow {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    display: flex;
+    gap: 0;
+  }
+  .tabs__tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+  .tabs__count {
+    display: none;
+  }
+  .intro__avatar {
+    width: 96px;
+    height: 96px;
+  }
+  .intro__line {
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__in,
+  .tabs__panel {
+    animation: none;
+  }
+}
+
+/* The work banners keep their old, wider stage (1320px column with
+   the old side padding), centred on the page, while the intro and
+   tabs stay on the nav's narrower column. */
+.page.home .doors {
+  --door-w: calc(min(var(--home-max), 100vw) - 2 * clamp(20px, 4vw, 48px));
+  width: var(--door-w);
+  max-width: none;
+  margin-inline: calc((100% - var(--door-w)) / 2);
 }

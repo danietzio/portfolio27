@@ -575,7 +575,7 @@ video.project-detail__cover {
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg, #fff) 72%, transparent);
+  background: color-mix(in srgb, var(--bg, var(--paper)) 72%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
@@ -598,7 +598,7 @@ video.project-detail__cover {
   color: var(--ink);
 }
 .pill-nav a.is-active {
-  color: var(--bg, #fff);
+  color: var(--bg, var(--paper));
   background: var(--ink);
 }
 .case-section[id] {
@@ -1692,7 +1692,7 @@ article.project-detail.project-detail {
   display: grid;
   place-items: center;
   padding: 6vh 6vw;
-  background: color-mix(in srgb, var(--bg, #fff) 82%, transparent);
+  background: color-mix(in srgb, var(--bg, var(--paper)) 82%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   cursor: pointer;
@@ -1749,7 +1749,7 @@ kbd {
   border: 1px solid var(--line);
   border-bottom-width: 2.5px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--bg, #fff) 85%, var(--ink));
+  background: color-mix(in srgb, var(--bg, var(--paper)) 85%, var(--ink));
   color: var(--ink);
   font-family: inherit;
   font-size: 0.72rem;
@@ -1806,7 +1806,7 @@ kbd {
   padding: 7px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg, #fff) 78%, transparent);
+  background: color-mix(in srgb, var(--bg, var(--paper)) 78%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
@@ -1998,7 +1998,7 @@ kbd {
    orbiting light can't bleed through the glass — only the 4px
    band around the border shows it. */
 .key-hint--flash {
-  background: color-mix(in srgb, var(--bg, #fff) 96%, transparent);
+  background: color-mix(in srgb, var(--bg, var(--paper)) 96%, transparent);
 }
 .key-hint--flash::before {
   inset: -4px;
@@ -2007,7 +2007,7 @@ kbd {
 /* ── Shine as a TRUE ring: mask cuts out the center entirely ── */
 .key-hint--flash {
   /* glass stays glass — the ring no longer needs an opaque cover */
-  background: color-mix(in srgb, var(--bg, #fff) 78%, transparent);
+  background: color-mix(in srgb, var(--bg, var(--paper)) 78%, transparent);
 }
 .key-hint--flash::before {
   inset: -4px;
@@ -2106,7 +2106,7 @@ kbd {
   padding: 9px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg, #fff) 78%, transparent);
+  background: color-mix(in srgb, var(--bg, var(--paper)) 78%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
@@ -2378,7 +2378,7 @@ kbd {
   background: linear-gradient(
     100deg,
     var(--accent-soft, #eceae3) 40%,
-    var(--bg, #f7f5f0) 50%,
+    var(--bg, var(--paper)) 50%,
     var(--accent-soft, #eceae3) 60%
   );
   background-size: 200% 100%;

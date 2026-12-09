@@ -19,12 +19,18 @@ import otherWorks from './other-works.js';
 const fr = {
   profile: {
     role: 'Product Designer',
-    heroStatement: 'Je suis Dani. Je conçois le produit — puis je construis **l’interface**.',
+    heroStatement: '**Je suis Dani.** Je conçois le produit — puis je construis l’interface.',
+    heroLines: [
+      'Je suis Dani, product designer et développeur front-end, basé à Paris.',
+      'Aujourd’hui, je fais de la recherche en interaction humain–machine dans l’équipe de Wendy Mackay à [Inria](https://ex-situ.lri.fr) — Université Paris-Saclay.',
+      'Avant, j’ai conçu et développé pour [Oar Health](/projects/oar-health-member-experience), [Thinking Machine](/projects/thinking-machine) et [Backgammon Galaxy](/projects/backgammon-galaxy) — top 3 % sur [Toptal](https://www.toptal.com/designers/resume/daniyal-nasiri-bavil).',
+      'Ouvert aux stages en product design et en recherche IHM.',
+    ],
     headline: 'Product Designer & Design Engineer',
     tagline:
       'Designer depuis 2016, ingénieur de formation — je conçois des produits, puis je les construis au pixel près.',
     location: 'Paris, France',
-    status: 'Ouvert aux postes senior en product design et aux stages de recherche en IHM',
+    status: 'Ouvert aux stages en product design et en recherche IHM',
     intro:
       'Product designer senior et développeur front-end — dix ans de produits livrés, dans le top 3 % de **Toptal**. J’ai conçu pour **Oar Health**, **Thinking Machine** et **Backgammon Galaxy** (dont j’ai aussi écrit le front-end), et je fais aujourd’hui de la recherche en interaction humain–machine dans l’équipe de **Wendy Mackay** à l’Université Paris-Saclay.',
     focus: 'Product design · Design systems · Front-end · Recherche en IHM',

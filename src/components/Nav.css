@@ -2,8 +2,10 @@
   position: sticky;
   top: 0;
   z-index: 35;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg, #fff) 80%, transparent);
+  /* same paper as the page — the bar only separates (hairline)
+     once content scrolls underneath it */
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--bg, var(--paper)) 82%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -184,4 +186,10 @@
   .nav__links {
     gap: 18px;
   }
+}
+.nav {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+.nav--scrolled {
+  border-bottom-color: var(--line);
 }

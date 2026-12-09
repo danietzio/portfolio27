@@ -21,6 +21,32 @@ function Accent({ text }) {
 
 // Same **accent** parsing, but every word rises in on load —
 // one orchestrated moment for the statement only.
+// "see [Toptal](https://…)" → text with links; /paths stay in the site.
+function InlineLinks({ text }) {
+  const out = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const [, label, url] = m;
+    out.push(
+      url.startsWith('/') ? (
+        <Link to={url} key={m.index}>
+          {label}
+        </Link>
+      ) : (
+        <a href={url} target='_blank' rel='noreferrer' key={m.index}>
+          {label}
+        </a>
+      )
+    );
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
 function Rise({ text }) {
   if (!text) return null;
   let w = 0;
@@ -294,16 +320,9 @@ function Door({ project, index }) {
 }
 
 export default function Home() {
-  const { profile, projects, experience } = useContent();
+  const { profile, projects, experience, otherWorks } = useContent();
   const { t } = useLang();
-  // the scroll hint lives until the person actually scrolls
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const [tab, setTab] = useState('work');
 
   const links = [
     profile.email && { label: t.linkEmail, url: `mailto:${profile.email}` },
@@ -311,81 +330,96 @@ export default function Home() {
     profile.resumeUrl && { label: t.linkResume, url: profile.resumeUrl },
   ].filter(Boolean);
 
+  const tabs = [
+    { id: 'work', label: t.tabWork, count: projects.length },
+    { id: 'experience', label: t.tabExperience, count: experience.length },
+    { id: 'archive', label: t.tabArchive, count: otherWorks?.items?.length },
+  ];
+
+  // the dark pill slides to whichever tab is active
+  const tabsRef = useRef(null);
+  const [pill, setPill] = useState(null);
+  useEffect(() => {
+    const place = () => {
+      const el = tabsRef.current?.querySelector('.is-active');
+      if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
+    };
+    place();
+    document.fonts?.ready.then(place);
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [tab, t]);
+
   return (
     <div className='page page--wide home'>
-      {/* ── Hero: ONE statement (name + role + accent words inside
-             the sentence), then the "previously at" line under it —
-             the structure of your reference. ── */}
-      <section className={`hero hero--index${profile.portrait ? ' hero--portrait' : ''}`}>
-        <div className='hero__text'>
-        <h1 className='hero__statement'>
-          <Rise text={profile.heroStatement || profile.headline || profile.role} />
-        </h1>
-        {profile.credential && (
-          <p className='hero__prev hero__line' style={{ '--d': '480ms' }}>
-            <Accent text={profile.credential} />
-          </p>
-        )}
-        {profile.intro && (
-          <p className='hero__intro hero__line' style={{ '--d': '560ms' }}>
-            <Accent text={profile.intro} />
-          </p>
-        )}
-        <div className='hero__foot hero__line' style={{ '--d': '700ms' }}>
-          <ul className='hero__links'>
-            {links.map((l) => (
-              <li key={l.label}>
-                <a href={l.url} target={l.url.startsWith('mailto') ? undefined : '_blank'} rel='noreferrer'>
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          {(profile.status || profile.location) && (
-            <p className='hero__now'>
-              {profile.status}
-              {profile.status && profile.location ? '\u2002·\u2002' : ''}
-              {profile.location}
-            </p>
-          )}
-        </div>
-        </div>
-        {profile.portrait && (
-          <div className='hero__portrait hero__line' style={{ '--d': '100ms' }}>
-            <img src={profile.portrait} alt='' />
-            {/* Toptal seal pinned to the arch's lower-left edge */}
-            <ToptalBadge className='tt-badge-wrap--seal' />
+      {/* ── Hero: a small avatar, then a few plain lines ── */}
+      <section className='intro'>
+        {profile.avatar && (
+          <div className='intro__avatar intro__in' style={{ '--d': '0ms' }}>
+            {/* blue disc; the photo steps out of its top */}
+            <span className='intro__disc' aria-hidden='true' />
+            <img src={profile.avatar} alt='' />
           </div>
         )}
+        <h1 className='sr-only'>{profile.name}</h1>
+        <div className='intro__lines'>
+          {(profile.heroLines || []).map((line, i) => (
+            <p className='intro__line intro__in' style={{ '--d': `${120 + i * 90}ms` }} key={i}>
+              <InlineLinks text={line} />
+            </p>
+          ))}
+        </div>
+        <ul className='intro__links intro__in' style={{ '--d': '520ms' }}>
+          {links.map((l) => (
+            <li key={l.label}>
+              <a href={l.url} target={l.url.startsWith('mailto') ? undefined : '_blank'} rel='noreferrer'>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* floating scroll hint — vanishes as soon as you scroll */}
-      <a
-        className={`hero__scroll${scrolled ? ' hero__scroll--gone' : ''}`}
-        href='#work'
-        onClick={(e) => {
-          e.preventDefault();
-          document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      >
-        {t.scrollHint}
-        <span className='hero__scroll-arrow' aria-hidden='true'>
-          ↓
-        </span>
-      </a>
+      {/* ── Tabs: work / experience / archive ── */}
+      <div className='tabs intro__in' role='tablist' style={{ '--d': '620ms' }} id='work' ref={tabsRef}>
+        {pill && (
+          <span className='tabs__pill' aria-hidden='true' style={{ width: pill.w, transform: `translateX(${pill.x}px)` }} />
+        )}
+        {tabs.map((x) => (
+          <button
+            key={x.id}
+            role='tab'
+            id={`tab-${x.id}`}
+            aria-selected={tab === x.id}
+            aria-controls={`panel-${x.id}`}
+            className={`tabs__tab${tab === x.id ? ' is-active' : ''}`}
+            onClick={() => setTab(x.id)}
+          >
+            {x.label}
+            {x.count ? <span className='tabs__count'>{x.count}</span> : null}
+          </button>
+        ))}
+      </div>
 
       {/* ── The work: each project is a door into its own world ── */}
-      <section className='doors' id='work' aria-label={t.caseStudies}>
-        {projects.map((p, i) => (
-          <Door project={p} index={i} key={p.slug} />
-        ))}
-      </section>
+      {tab === 'work' && (
+        <section className='doors tabs__panel' id='panel-work' role='tabpanel' aria-labelledby='tab-work'>
+          {projects.map((p, i) => (
+            <Door project={p} index={i} key={p.slug} />
+          ))}
+        </section>
+      )}
 
       {/* ── Experience: a compact ledger — year, place, role ── */}
       {/* ── Archive: everything else, one grid, popups on click ── */}
-      <OtherWorks />
+      {tab === 'archive' && (
+        <div className='tabs__panel' id='panel-archive' role='tabpanel' aria-labelledby='tab-archive'>
+          <OtherWorks />
+        </div>
+      )}
 
-      <section className='xp' aria-label={t.experience}>
+      {tab === 'experience' && (
+      <section className='xp tabs__panel' id='panel-experience' role='tabpanel' aria-labelledby='tab-experience'>
         <h2 className='xp__title'>{t.experience}</h2>
         <ol className='xp__list'>
           {experience.map((e) => {
@@ -413,6 +447,7 @@ export default function Home() {
           })}
         </ol>
       </section>
+      )}
     </div>
   );
 }

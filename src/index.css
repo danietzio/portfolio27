@@ -1,13 +1,16 @@
 :root {
-  --paper: #f5f4ef;
-  --ink: #201f1b;
-  --ink-soft: #6f6b62;
-  --line: #dcd8cd;
-  --accent: #35513f;
-  --accent-soft: #e4e9e0;
+  /* dark: near-black paper, warm off-white ink */
+  --paper: #0c0c0b;
+  --ink: #f1efe9;
+  --ink-soft: #9b978d;
+  --line: #262522;
+  --accent: #f1efe9;
+  --accent-soft: #1a1a18;
+  --blue: #6b8cff;
+  --blue-deep: #2a3fa8;
 
   --font-display: 'Newsreader', Georgia, serif;
-  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter Tight', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --measure: 640px;
   --gutter: clamp(24px, 6vw, 64px);

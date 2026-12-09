@@ -26,7 +26,16 @@ export const profile = {
   //    plainly. Nothing else competes with it.
   // 2. intro — ONE dense factual paragraph: role, current chapter,
   //    proof. The **words** are the accent keywords.
-  heroStatement: 'I’m Dani. I design the product — then I build the **interface**.',
+  heroStatement: '**I’m Dani.** I design the product — then I build the interface.',
+  // Hero, William-style: a small avatar and a few short lines.
+  // [text](url) becomes a link; urls starting with / stay in the site.
+  avatar: '/portrait.png',
+  heroLines: [
+    'I’m Dani, a product designer and front-end engineer based in Paris.',
+    'Currently, I’m researching human–computer interaction in Wendy Mackay’s group at [Inria](https://ex-situ.lri.fr) — Université Paris-Saclay.',
+    'Before that, I designed and built for [Oar Health](/projects/oar-health-member-experience), [Thinking Machine](/projects/thinking-machine) and [Backgammon Galaxy](/projects/backgammon-galaxy) — top 3% on [Toptal](https://www.toptal.com/designers/resume/daniyal-nasiri-bavil).',
+    'Now open to product-design & HCI research internships.',
+  ],
   headline: 'Product Designer & Design Engineer', // fallback if heroStatement is null
   subline: null,
   credential: null, // folded into intro — one paragraph instead of three lines
@@ -36,9 +45,9 @@ export const profile = {
   // Your transparent-background portrait (PNG/WebP), shown top-right
   // of the hero. Drop the file into /public and set the path;
   // null hides the slot and the text takes the full width.
-  portrait: '/portrait.png',
+  portrait: null, // set '/portrait.png' to bring the photo back
   location: 'Paris, France', // shown on the home hero — edit or set to null
-  status: 'Open to senior product-design roles & HCI research internships', // ditto
+  status: 'Open to product-design & HCI research internships', // ditto
   intro:
     'Senior product designer and front-end engineer — ten years of shipped products, top 3% on **Toptal**. I’ve designed for **Oar Health**, **Thinking Machine**, and **Backgammon Galaxy** (where I also wrote the front-end), and I’m now researching human–computer interaction in **Wendy Mackay’s** group at Université Paris-Saclay.',
   focus: 'Product design · Design systems · Front-end · HCI research',
@@ -157,13 +166,15 @@ export const projects = [
     // Thinking Machine's own grammar: working blue for structure and
     // action; orange reserved for the human moments (help, upgrade,
     // book a call) — mirrored here as the gold token.
+    // Dark like the rest of the site: blue-black paper, a brighter
+    // working blue so it reads on dark.
     theme: {
-      '--bg': '#F6F8FC',
-      '--ink': '#101A2E',
-      '--ink-soft': '#5B6880',
-      '--line': '#DDE4F0',
-      '--accent': '#1554F6',
-      '--accent-soft': '#E8EEFE',
+      '--bg': '#0B0E14',
+      '--ink': '#EEF2FA',
+      '--ink-soft': '#8E9AB3',
+      '--line': '#1F2635',
+      '--accent': '#5B86FF',
+      '--accent-soft': '#151C2B',
       '--gold': '#F7941D',
     },
 
@@ -1121,14 +1132,14 @@ export const projects = [
       { value: '3', label: 'capabilities: temporal workflows, cross-app data transfer, personalization' },
     ],
 
-    // La Suite's own look: cool paper, French blue.
+    // La Suite's French blue on the site's dark paper.
     theme: {
-      '--bg': '#F6F8FC',
-      '--ink': '#1B2437',
-      '--ink-soft': '#5D6A85',
-      '--line': '#DCE3F0',
-      '--accent': '#3A5FE5', // La Suite blue
-      '--accent-soft': '#E9EEFB',
+      '--bg': '#0C0E15',
+      '--ink': '#EDF0F8',
+      '--ink-soft': '#8F99B3',
+      '--line': '#212739',
+      '--accent': '#7090FF', // La Suite blue, lifted for dark
+      '--accent-soft': '#161B2B',
     },
 
     nav: [
@@ -1499,6 +1510,18 @@ export const projects = [
     title: 'Designing the member experience at Oar Health',
     subtitle: 'Oar Health • Telehealth • Product Design',
     tag: 'Case study',
+
+    // Page theme — dark, with the site's blue as the one accent
+    // (links, the active section, metrics).
+    theme: {
+      '--bg': '#0C0D11',
+      '--ink': '#F0F1F5',
+      '--ink-soft': '#9A9EAD',
+      '--line': '#23262F',
+      '--accent': '#6B8CFF',
+      '--accent-soft': '#161A26',
+      '--gold': '#6B8CFF',
+    },
 
     // Set to your video: '/projects/oar/hero.mp4' (image paths work too).
     // The video plays while on screen and pauses when scrolled past.
