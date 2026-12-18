@@ -20,8 +20,13 @@ const fr = {
   profile: {
     role: 'Product Designer',
     heroStatement: '**Je suis Dani.** Je conçois le produit — puis je construis l’interface.',
+    homeNote: {
+      hello: ['Bonjour', 'Bonjour', 'Bonsoir'],
+      title: 'voici tout ce qui ne tenait pas dans mon CV.',
+      body: 'Je suis Dani, **product designer** et je code aussi le front-end. Je livre de vrais produits depuis 2016, et aujourd’hui je fais de la recherche en IHM à l’Inria, à Paris. Commencez par les projets ci-dessous — chacun s’ouvre sur l’histoire complète.',
+      sign: 'Dani',
+    },
     heroLines: [
-      'Je suis Dani, product designer et développeur front-end, basé à Paris.',
       'Aujourd’hui, je fais de la recherche en interaction humain–machine dans l’équipe de Wendy Mackay à [Inria](https://ex-situ.lri.fr) — Université Paris-Saclay.',
       'Avant, j’ai conçu et développé pour [Oar Health](/projects/oar-health-member-experience), [Thinking Machine](/projects/thinking-machine) et [Backgammon Galaxy](/projects/backgammon-galaxy) — top 3 % sur [Toptal](https://www.toptal.com/designers/resume/daniyal-nasiri-bavil).',
       'Ouvert aux stages en product design et en recherche IHM.',
@@ -32,7 +37,7 @@ const fr = {
     location: 'Paris, France',
     status: 'Ouvert aux stages en product design et en recherche IHM',
     intro:
-      'Product designer senior et développeur front-end — dix ans de produits livrés, dans le top 3 % de **Toptal**. J’ai conçu pour **Oar Health**, **Thinking Machine** et **Backgammon Galaxy** (dont j’ai aussi écrit le front-end), et je fais aujourd’hui de la recherche en interaction humain–machine dans l’équipe de **Wendy Mackay** à l’Université Paris-Saclay.',
+      'Product designer et développeur front-end, dans le top 3 % de **Toptal**. J’ai conçu pour **Oar Health**, **Thinking Machine** et **Backgammon Galaxy** (dont j’ai aussi écrit le front-end), et je fais aujourd’hui de la recherche en interaction humain–machine dans l’équipe de **Wendy Mackay** à l’Université Paris-Saclay.',
     focus: 'Product design · Design systems · Front-end · Recherche en IHM',
   },
 
@@ -43,7 +48,7 @@ const fr = {
     },
     'Université Paris-Saclay': {
       role: 'Master Interaction Humain–Machine',
-      note: 'La théorie derrière dix ans d’instinct : modèles d’interaction, méthodes de recherche, et des études que je sais défendre question par question.',
+      note: 'La théorie derrière l’instinct : modèles d’interaction, méthodes de recherche, et des études que je sais défendre question par question.',
     },
     'Backgammon Galaxy': {
       role: 'Product Designer & Développeur front-end',
@@ -77,12 +82,13 @@ const fr = {
 
   about: {
     heading: 'Un peu plus sur moi.',
-    lead: 'Je suis **product designer et je code aussi le front-end** — dix ans de produits livrés, et aujourd’hui de la recherche en IHM à Paris.',
+    photoAlt: 'Dani en sweat rouge, bras croisés, devant la tour Eiffel illuminée',
+    lead: 'Je suis **product designer et je code aussi le front-end** — je livre de vrais produits depuis 2016, et aujourd’hui je fais de la recherche en IHM à l’Inria.',
     facts: [
-      { value: '10 ans', label: 'à concevoir et construire des produits' },
+      { value: 'Depuis 2016', label: 'je conçois et je livre de vrais produits' },
       { value: 'Top 3 %', label: 'des designers sur Toptal' },
       { value: 'Master IHM', label: 'Université Paris-Saclay' },
-      { value: 'Paris', label: 'ouvert aux stages' },
+      { value: 'Stages', label: 'basé à Paris, ouvert au remote et à la mobilité' },
     ],
     sections: [
       {

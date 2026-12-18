@@ -14,6 +14,7 @@ export const ui = {
 
     linkEmail: 'E-mail',
     linkResume: 'CV',
+    findMe: 'Me trouver',
     tabWork: 'Projets',
     tabExperience: 'Expérience',
     tabArchive: 'Autres projets',
@@ -81,6 +82,7 @@ export const ui = {
 
     linkEmail: 'Email',
     linkResume: 'Resume',
+    findMe: 'Find me',
     tabWork: 'Work',
     tabExperience: 'Experience',
     tabArchive: 'More work',

@@ -1086,89 +1086,127 @@ a.xp__link:focus-visible .xp__company {
   }
 }
 
-/* ═══ Intro (William-style) ══════════════════════════════════════
-   Avatar, four plain lines, quiet underlined links, then tabs.
-   ════════════════════════════════════════════════════════════ */
-.intro {
-  max-width: 720px;
-  padding: clamp(56px, 11vh, 120px) 0 clamp(40px, 7vh, 72px);
+/* ═══ Home hero — three directions (see Home.jsx) ══════════════ */
+
+/* words rise out of their own line masks */
+.hw-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.02em 0.14em;
+  margin: -0.06em -0.02em -0.14em;
+  vertical-align: top;
 }
-.intro__avatar {
+.hw-word {
+  display: inline-block;
+  animation: hw-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wd, 0ms) backwards;
+}
+@keyframes hw-rise {
+  from {
+    transform: translateY(160%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.hero-hl {
+  font-style: italic;
+  color: var(--blue);
+}
+
+/* ── note: a personal hello, signed ── */
+.hero-n {
+  max-width: 960px;
+  padding: clamp(32px, 6vh, 88px) 0 clamp(36px, 6vh, 64px);
+}
+.hero-n__title {
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance; /* two even lines, no lone "fit." */
+}
+.hero-n__body {
+  max-width: 34em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  text-wrap: pretty;
+}
+.hero-n__body .hero-hl {
+  color: var(--ink);
+}
+.hero-n__sign {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+.hero-n__face {
   position: relative;
-  width: 112px;
-  height: 112px;
-  margin: 18px 0 30px; /* room for the head above the disc */
-}
-/* blue disc with a faint dot grid and a soft inner light */
-.intro__disc {
-  position: absolute;
-  inset: 0;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28), transparent 55%),
-    radial-gradient(color-mix(in srgb, var(--blue-deep) 70%, transparent) 1px, transparent 1.4px) 0 0 / 7px 7px,
-    var(--blue);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: var(--blue);
 }
-/* the photo steps out of the disc: clipped round at the bottom only */
-.intro__avatar img {
+.hero-n__face img {
   position: absolute;
   left: 0;
-  width: 100%;
   bottom: 0;
+  width: 100%;
   height: 132%;
   object-fit: cover;
   object-position: 50% 0;
   clip-path: inset(0 0 0 0 round 0 0 999px 999px);
-  transform-origin: 50% 100%;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.intro__avatar:hover img {
-  transform: translateY(-5px) rotate(-3deg);
-}
-.intro__avatar:hover .intro__disc {
-  transform: scale(1.06);
 }
 
-.intro__line {
-  margin: 0 0 6px;
-  font-size: 1.12rem;
-  line-height: 1.65;
-  color: var(--ink-soft);
-}
-.intro__line:first-child {
-  color: var(--ink);
-}
-.intro__line a,
-.intro__links a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--blue) 70%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.2s ease;
-}
-.intro__line a:hover,
-.intro__links a:hover {
-  color: var(--blue);
-  text-decoration-color: var(--blue);
-}
+/* contact links: small, labelled, arrowed — they read as "reach
+   me", never as navigation (the tabs below are big serif) */
 .intro__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 28px 0 0;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+}
+.intro__links-label {
+  margin-right: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
 }
 .intro__links a {
-  text-decoration-color: transparent;
+  display: inline-flex;
+  gap: 3px;
   color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.intro__arrow {
+  font-size: 0.8em;
+  opacity: 0.5;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 .intro__links a:hover {
   color: var(--ink);
+}
+.intro__links a:hover .intro__arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
 }
 
 /* load-in: each line settles up from a soft blur, one after another */
@@ -1183,52 +1221,57 @@ a.xp__link:focus-visible .xp__company {
   }
 }
 
-/* ── tabs: a segmented control, sliding pill under the active one ── */
+/* ── tabs: the sections, set as big serif titles; a blue line
+   slides under the active one (its x/width come from Home.jsx) ── */
 .tabs {
   position: relative;
-  display: inline-flex;
-  gap: 4px;
-  margin: 0 0 36px;
-  padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--accent-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(20px, 3.5vw, 40px);
+  margin: 0 0 28px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
 }
 .tabs__pill {
   position: absolute;
-  top: 5px;
-  bottom: 5px;
+  bottom: -1px;
   left: 0;
-  border-radius: 999px;
+  height: 2px;
+  border-radius: 2px;
   background: var(--blue);
-  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), width 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tabs__tab {
   position: relative;
-  z-index: 1;
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
   background: none;
-  font: 500 1.05rem / 1.2 var(--font-body);
+  font: 400 clamp(1.5rem, 2.8vw, 2.1rem) / 1.15 var(--font-display);
+  letter-spacing: -0.015em;
   white-space: nowrap;
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--ink) 38%, var(--paper));
   cursor: pointer;
   transition: color 0.3s ease;
 }
 .tabs__tab:hover {
-  color: var(--ink);
+  color: color-mix(in srgb, var(--ink) 70%, var(--paper));
 }
 .tabs__tab.is-active {
-  color: #0a0f24;
+  color: var(--ink);
 }
 .tabs__count {
-  font-size: 0.78rem;
+  margin-top: 0.2em;
+  font: 500 0.75rem / 1 var(--font-body);
   font-variant-numeric: tabular-nums;
-  opacity: 0.55;
+  color: var(--blue);
+  opacity: 0.85;
+}
+.tabs__tab:not(.is-active) .tabs__count {
+  color: inherit;
+  opacity: 0.7;
 }
 .tabs__panel {
   animation: intro-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -1255,28 +1298,19 @@ a.xp__link:focus-visible .xp__company {
 
 @media (max-width: 560px) {
   .tabs {
-    display: flex;
-    gap: 0;
+    flex-wrap: nowrap;
+    gap: 18px;
   }
   .tabs__tab {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 9px 10px;
-    font-size: 0.9rem;
+    font-size: 1.3rem;
   }
   .tabs__count {
     display: none;
   }
-  .intro__avatar {
-    width: 96px;
-    height: 96px;
-  }
-  .intro__line {
-    font-size: 1.02rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hw-word,
   .intro__in,
   .tabs__panel {
     animation: none;
@@ -1292,3 +1326,5 @@ a.xp__link:focus-visible .xp__company {
   max-width: none;
   margin-inline: calc((100% - var(--door-w)) / 2);
 }
+
+

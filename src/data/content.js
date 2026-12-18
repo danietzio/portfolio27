@@ -30,8 +30,14 @@ export const profile = {
   // Hero, William-style: a small avatar and a few short lines.
   // [text](url) becomes a link; urls starting with / stay in the site.
   avatar: '/portrait.png',
+  // the home page hello: hello[] is picked by the visitor's time of day
+  homeNote: {
+    hello: ['Good morning', 'Good afternoon', 'Good evening'],
+    title: 'here’s everything my CV couldn’t fit.',
+    body: 'I’m Dani, a **product designer** who also writes the front-end. I’ve been shipping real products since 2016, and right now I’m doing HCI research at Inria, Paris. Start with the projects below — each one opens into the full story.',
+    sign: 'Dani',
+  },
   heroLines: [
-    'I’m Dani, a product designer and front-end engineer based in Paris.',
     'Currently, I’m researching human–computer interaction in Wendy Mackay’s group at [Inria](https://ex-situ.lri.fr) — Université Paris-Saclay.',
     'Before that, I designed and built for [Oar Health](/projects/oar-health-member-experience), [Thinking Machine](/projects/thinking-machine) and [Backgammon Galaxy](/projects/backgammon-galaxy) — top 3% on [Toptal](https://www.toptal.com/designers/resume/daniyal-nasiri-bavil).',
     'Now open to product-design & HCI research internships.',
@@ -49,7 +55,7 @@ export const profile = {
   location: 'Paris, France', // shown on the home hero — edit or set to null
   status: 'Open to product-design & HCI research internships', // ditto
   intro:
-    'Senior product designer and front-end engineer — ten years of shipped products, top 3% on **Toptal**. I’ve designed for **Oar Health**, **Thinking Machine**, and **Backgammon Galaxy** (where I also wrote the front-end), and I’m now researching human–computer interaction in **Wendy Mackay’s** group at Université Paris-Saclay.',
+    'Product designer and front-end engineer, top 3% on **Toptal**. I’ve designed for **Oar Health**, **Thinking Machine**, and **Backgammon Galaxy** (where I also wrote the front-end), and I’m now researching human–computer interaction in **Wendy Mackay’s** group at Université Paris-Saclay.',
   focus: 'Product design · Design systems · Front-end · HCI research',
   // Your logo for the nav bar (SVG preferred, or a transparent PNG
   // exported at 2x). Drop the file into /public; null falls back to
@@ -83,7 +89,7 @@ export const experience = [
     company: 'Université Paris-Saclay',
     role: 'MSc Human–Computer Interaction',
     url: 'https://www.universite-paris-saclay.fr',
-    note: 'The theory behind a decade of instinct: interaction models, research methods, and studies I can defend question by question.',
+    note: 'The theory behind the instinct: interaction models, research methods, and studies I can defend question by question.',
   },
   {
     year: '2024–25',
@@ -1998,14 +2004,16 @@ export const projects = [
 
 export const about = {
   heading: 'A bit more about me.',
+  photo: '/about/dani-paris.webp',
+  photoAlt: 'Dani in a red hoodie, arms crossed, in front of the lit-up Eiffel Tower',
   // Built for skimming: a one-line lead, four quick facts, then the
   // story in short labelled pieces. **text** is set in bold.
-  lead: 'I’m a **product designer who also writes the front-end** — ten years of shipping real products, now doing HCI research in Paris.',
+  lead: 'I’m a **product designer who also writes the front-end** — shipping real products since 2016, and now doing HCI research at Inria.',
   facts: [
-    { value: '10 years', label: 'designing and building products' },
+    { value: 'Since 2016', label: 'designing and shipping real products' },
     { value: 'Top 3%', label: 'of designers on Toptal' },
     { value: 'M.Sc. HCI', label: 'Université Paris-Saclay' },
-    { value: 'Paris', label: 'open to internships' },
+    { value: 'Internships', label: 'based in Paris, open to remote and relocating' },
   ],
   sections: [
     {

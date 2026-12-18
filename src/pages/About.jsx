@@ -26,14 +26,24 @@ export default function About() {
   const { about, fun, aboutPhotos } = useContent();
   return (
     <div className='page prose about'>
-      <h1 className='prose__heading'>{about.heading}</h1>
+      {/* heading + one sentence that says who I am, my photo beside it */}
+      <header className={`about-head${about.photo ? ' about-head--photo' : ''}`}>
+        <div className='about-head__text'>
+          <h1 className='prose__heading'>{about.heading}</h1>
+          {about.lead && (
+            <p className='about-lead'>
+              <Rich text={about.lead} />
+            </p>
+          )}
+        </div>
+        {about.photo && (
+          <figure className='about-head__photo'>
+            <img src={about.photo} alt={about.photoAlt || ''} />
+          </figure>
+        )}
+      </header>
 
-      {/* one sentence that says who I am, then four quick facts */}
-      {about.lead && (
-        <p className='about-lead'>
-          <Rich text={about.lead} />
-        </p>
-      )}
+      {/* four quick facts */}
       {about.facts?.length > 0 && (
         <dl className='about-facts'>
           {about.facts.map((f) => (

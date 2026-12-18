@@ -47,6 +47,43 @@ function InlineLinks({ text }) {
   return out;
 }
 
+// Words rise in one after another; **…** is set in blue italic.
+function RiseText({ text, start = 120, step = 45 }) {
+  let w = 0;
+  const words = (txt, key) =>
+    txt.split(/(\s+)/).map((x, j) =>
+      !x ? null : /^\s+$/.test(x) ? (
+        ' '
+      ) : (
+        <span className='hw-mask' key={`${key}-${j}`}>
+          <span className='hw-word' style={{ '--wd': `${start + w++ * step}ms` }}>
+            {x}
+          </span>
+        </span>
+      )
+    );
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <em className='hero-hl' key={i}>
+        {words(part.slice(2, -2), i)}
+      </em>
+    ) : (
+      <Fragment key={i}>{words(part, i)}</Fragment>
+    )
+  );
+}
+
+function Rich({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? <em className='hero-hl' key={i}>{part.slice(2, -2)}</em> : part
+  );
+}
+
+function greeting(hello) {
+  const h = new Date().getHours();
+  return hello[h < 12 ? 0 : h < 18 ? 1 : 2];
+}
+
 function Rise({ text }) {
   if (!text) return null;
   let w = 0;
@@ -255,7 +292,7 @@ function DoorVideo({ src }) {
 // One door = one project, painted in that project's own world.
 // Uses the dedicated `thumb` (your designed thumbnail) — never
 // the case study's own images. Without a thumb, the door is a
-// clean color field carrying the name and hook.
+// clean color field.
 function Door({ project, index }) {
   const { t } = useLang();
   const ref = useInView();
@@ -274,8 +311,6 @@ function Door({ project, index }) {
       }
     : undefined;
 
-  // With a thumbnail, YOUR image is the whole card — no scrim, no
-  // caption: the banner itself carries the name and the hook.
   if (project.thumb) {
     return (
       <Link
@@ -294,8 +329,7 @@ function Door({ project, index }) {
             // Art-directed banner: `thumbMobile` in content.js is a
             // separate composition for small screens (text above the
             // shot, taller ratio). The browser downloads only the one
-            // it shows. Without thumbMobile, the wide banner serves
-            // all sizes, as before.
+            // it shows.
             <picture>
               {project.thumbMobile && <source media='(max-width: 860px)' srcSet={project.thumbMobile} />}
               <img src={project.thumb} alt='' loading='lazy' />
@@ -336,7 +370,7 @@ export default function Home() {
     { id: 'archive', label: t.tabArchive, count: otherWorks?.items?.length },
   ];
 
-  // the dark pill slides to whichever tab is active
+  // the blue underline slides to whichever tab is active
   const tabsRef = useRef(null);
   const [pill, setPill] = useState(null);
   useEffect(() => {
@@ -352,36 +386,43 @@ export default function Home() {
 
   return (
     <div className='page page--wide home'>
-      {/* ── Hero: a small avatar, then a few plain lines ── */}
-      <section className='intro'>
-        {profile.avatar && (
-          <div className='intro__avatar intro__in' style={{ '--d': '0ms' }}>
-            {/* blue disc; the photo steps out of its top */}
-            <span className='intro__disc' aria-hidden='true' />
-            <img src={profile.avatar} alt='' />
-          </div>
-        )}
-        <h1 className='sr-only'>{profile.name}</h1>
-        <div className='intro__lines'>
-          {(profile.heroLines || []).map((line, i) => (
-            <p className='intro__line intro__in' style={{ '--d': `${120 + i * 90}ms` }} key={i}>
-              <InlineLinks text={line} />
-            </p>
-          ))}
-        </div>
-        <ul className='intro__links intro__in' style={{ '--d': '520ms' }}>
-          {links.map((l) => (
-            <li key={l.label}>
-              <a href={l.url} target={l.url.startsWith('mailto') ? undefined : '_blank'} rel='noreferrer'>
-                {l.label}
-              </a>
+      {/* ── Hero: a short, signed hello ── */}
+      {profile.homeNote && (
+        <section className='hero-n'>
+          <h1 className='hero-n__title'>
+            <RiseText text={`${greeting(profile.homeNote.hello)} — ${profile.homeNote.title}`} step={60} />
+          </h1>
+          <p className='hero-n__body intro__in' style={{ '--d': '650ms' }}>
+            <Rich text={profile.homeNote.body} />
+          </p>
+          <p className='hero-n__sign intro__in' style={{ '--d': '850ms' }}>
+            {profile.avatar && (
+              <span className='hero-n__face' aria-hidden='true'>
+                <img src={profile.avatar} alt='' />
+              </span>
+            )}
+            — {profile.homeNote.sign}
+          </p>
+          <ul className='intro__links intro__in' style={{ '--d': '950ms' }} aria-label={t.findMe}>
+            <li className='intro__links-label' aria-hidden='true'>
+              {t.findMe}
             </li>
-          ))}
-        </ul>
-      </section>
+            {links.map((l) => (
+              <li key={l.label}>
+                <a href={l.url} target={l.url.startsWith('mailto') ? undefined : '_blank'} rel='noreferrer'>
+                  {l.label}
+                  <span className='intro__arrow' aria-hidden='true'>
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ── Tabs: work / experience / archive ── */}
-      <div className='tabs intro__in' role='tablist' style={{ '--d': '620ms' }} id='work' ref={tabsRef}>
+      <div className='tabs intro__in' role='tablist' style={{ '--d': '1000ms' }} id='work' ref={tabsRef}>
         {pill && (
           <span className='tabs__pill' aria-hidden='true' style={{ width: pill.w, transform: `translateX(${pill.x}px)` }} />
         )}
