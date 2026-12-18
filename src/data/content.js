@@ -2040,7 +2040,7 @@ export const about = {
     {
       label: 'Off the clock',
       paragraphs: [
-        'I play **Counter-Strike** and I’m an unapologetic esports spectator — if there’s a Major on, I’ve probably rearranged my week around it.',
+        'I play **Counter-Strike** and follow the pro scene closely. It’s quietly good design training: when a round is won or lost in a split second, you notice every bit of interface that helps you — or gets in the way.',
       ],
     },
   ],

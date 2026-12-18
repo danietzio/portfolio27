@@ -115,7 +115,7 @@ const fr = {
       {
         label: 'En dehors du travail',
         paragraphs: [
-          'Je joue à **Counter-Strike** et je suis un spectateur d’esport assumé — s’il y a un Major, j’ai sûrement réorganisé ma semaine autour.',
+          'Je joue à **Counter-Strike** et je suis la scène pro de près. C’est un bon entraînement de designer, sans en avoir l’air : quand un round se gagne ou se perd en une fraction de seconde, on remarque chaque élément d’interface qui aide — ou qui gêne.',
         ],
       },
     ],
