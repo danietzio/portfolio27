@@ -2,6 +2,13 @@ import { useState } from 'react';
 import { useContent } from '../i18n/LangContext.jsx';
 import './Prose.css';
 
+// "**bold**" → <strong>; everything else stays plain text
+function Rich({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+  );
+}
+
 // same loading shimmer as everywhere else (.media-ld)
 function AboutPhoto({ photo }) {
   const [loaded, setLoaded] = useState(false);
@@ -20,8 +27,37 @@ export default function About() {
   return (
     <div className='page prose about'>
       <h1 className='prose__heading'>{about.heading}</h1>
-      {about.paragraphs.map((p, i) => (
-        <p key={i}>{p}</p>
+
+      {/* one sentence that says who I am, then four quick facts */}
+      {about.lead && (
+        <p className='about-lead'>
+          <Rich text={about.lead} />
+        </p>
+      )}
+      {about.facts?.length > 0 && (
+        <dl className='about-facts'>
+          {about.facts.map((f) => (
+            <div className='about-facts__item' key={f.value}>
+              <dt>{f.value}</dt>
+              <dd>{f.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {/* the story, in short labelled pieces */}
+      {(about.sections || []).map((sec) => (
+        <section className='about-sec' key={sec.label}>
+          <h2 className='about-sec__label'>{sec.label}</h2>
+          <div className='about-sec__body'>
+            {sec.paragraphs.map((p, i) => (
+              <p key={i}>
+                <Rich text={p} />
+              </p>
+            ))}
+            {sec.quote && <blockquote className='about-quote'>{sec.quote}</blockquote>}
+          </div>
+        </section>
       ))}
 
       {/* casual photos — see aboutPhotos in content.js */}

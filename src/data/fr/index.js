@@ -77,11 +77,41 @@ const fr = {
 
   about: {
     heading: 'Un peu plus sur moi.',
-    paragraphs: [
-      'J’ai commencé en 2016 comme beaucoup de designers venus de l’ingénierie : en construisant d’abord, et en comprenant ensuite pourquoi ça marchait. J’ai fondé CreativeDannies, mon petit studio, et passé trois ans à concevoir et coder des sites et des applications pour des clients de Melbourne à New York. Puis Nickelfox — une équipe classée dans le top 100 mondial de Dribbble — et enfin Toptal, où je fais partie du top 3 % des designers freelance, aux côtés d’équipes comme Oar Health, Thinking Machine et Backgammon Galaxy.',
-      'En chemin, j’ai compris que l’instinct ne suffisait pas. Je suis parti en Italie pour un diplôme d’ingénierie de l’information à l’Université de Padoue, avec une bourse complète ; j’y ai écrit un mémoire sur les systèmes d’IA pour les bases de données biologiques, puis je suis resté une année de recherche financée à construire des outils que des biologistes utilisent vraiment. Aujourd’hui je suis à Paris, en master Interaction Humain–Machine à l’Université Paris-Saclay, et je travaille sur l’avenir des espaces de travail collaboratifs dans l’équipe de Wendy Mackay.',
-      'Le fil conducteur : je ne transmets pas mes maquettes, je les termine. Chez Backgammon Galaxy, j’ai repensé l’app mobile, refait l’identité, créé le design system — puis je suis entré dans le code pour combler moi-même l’écart entre Figma et la production. Un design n’est pas fini quand la maquette est validée. Il est fini quand il tourne.',
-      'En dehors du travail, je joue à Counter-Strike et je suis un spectateur d’esport assumé — s’il y a un Major, j’ai sûrement réorganisé ma semaine autour.',
+    lead: 'Je suis **product designer et je code aussi le front-end** — dix ans de produits livrés, et aujourd’hui de la recherche en IHM à Paris.',
+    facts: [
+      { value: '10 ans', label: 'à concevoir et construire des produits' },
+      { value: 'Top 3 %', label: 'des designers sur Toptal' },
+      { value: 'Master IHM', label: 'Université Paris-Saclay' },
+      { value: 'Paris', label: 'ouvert aux stages' },
+    ],
+    sections: [
+      {
+        label: 'Mes débuts',
+        paragraphs: [
+          'En 2016, comme beaucoup de designers venus de l’ingénierie : **en construisant d’abord, et en comprenant ensuite pourquoi ça marchait.** J’ai fondé **CreativeDannies**, mon petit studio, et passé trois ans à concevoir et coder des sites et des applications pour des clients de Melbourne à New York.',
+          'Puis **Nickelfox**, une équipe classée dans le top 100 mondial de Dribbble, et enfin **Toptal**, où je fais partie du **top 3 % des designers freelance**, aux côtés d’équipes comme Oar Health, Thinking Machine et Backgammon Galaxy.',
+        ],
+      },
+      {
+        label: 'Pourquoi la recherche',
+        paragraphs: [
+          'En chemin, j’ai compris que **l’instinct ne suffisait pas.** Je suis parti en Italie pour un **diplôme d’ingénierie de l’information à l’Université de Padoue**, avec une bourse complète ; j’y ai écrit un mémoire sur les systèmes d’IA pour les bases de données biologiques, puis je suis resté une année de recherche financée à construire des outils que des biologistes utilisent vraiment.',
+          'Aujourd’hui je suis à Paris, en **master Interaction Humain–Machine à l’Université Paris-Saclay**, et je travaille sur l’avenir des espaces de travail collaboratifs dans **l’équipe de Wendy Mackay**.',
+        ],
+      },
+      {
+        label: 'Ma façon de travailler',
+        paragraphs: [
+          'Je ne transmets pas mes maquettes — **je les termine.** Chez Backgammon Galaxy, j’ai repensé l’app mobile, refait l’identité et créé le design system, puis je suis **entré dans le code** pour combler moi-même l’écart entre Figma et la production.',
+        ],
+        quote: 'Un design n’est pas fini quand la maquette est validée. Il est fini quand il tourne.',
+      },
+      {
+        label: 'En dehors du travail',
+        paragraphs: [
+          'Je joue à **Counter-Strike** et je suis un spectateur d’esport assumé — s’il y a un Major, j’ai sûrement réorganisé ma semaine autour.',
+        ],
+      },
     ],
   },
 

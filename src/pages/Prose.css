@@ -77,3 +77,132 @@
   color: var(--ink-soft);
   text-align: center;
 }
+
+/* ═══ About: built for skimming ═══════════════════════════════════
+   lead sentence → four quick facts → labelled story → pull quote.
+   Bold carries the key facts; body text is brighter and larger
+   than the old grey paragraphs. */
+.prose.about {
+  max-width: 820px;
+}
+.about .prose__heading {
+  margin-bottom: 20px;
+}
+.about-lead {
+  max-width: 34ch !important;
+  margin: 0 0 40px !important;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.3;
+  color: var(--ink) !important;
+}
+.about-lead strong {
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 24px; /* the first story section's top rule closes it */
+  border-top: 1px solid var(--line);
+}
+.about-facts__item {
+  padding: 18px 16px 18px 0;
+}
+.about-facts__item + .about-facts__item {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.about-facts dt {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.about-facts dd {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.about-sec {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.about-sec__label {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.about-sec__body p {
+  margin: 0 0 16px;
+  font-size: 1.06rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+}
+.about-sec__body p:last-child {
+  margin-bottom: 0;
+}
+.about-sec__body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.about-quote {
+  margin: 24px 0 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--blue);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* "Outside of work" list: brighter descriptions, easier to scan */
+.about .fun-list__title {
+  font-weight: 600;
+  color: var(--ink);
+}
+.about .fun-list__desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 72%, var(--paper));
+}
+
+.about .fun-list li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 32px;
+  padding: 22px 0;
+}
+
+@media (max-width: 680px) {
+  .about .fun-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-facts__item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .about-facts__item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .about-sec {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+

@@ -1998,13 +1998,43 @@ export const projects = [
 
 export const about = {
   heading: 'A bit more about me.',
-  // EDIT ME (safe to ship as is): your real story in my words —
-  // swap in your own phrasing when you can.
-  paragraphs: [
-    'I started in 2016 the way a lot of designers from engineering backgrounds do: by building things first and learning why they worked later. I founded CreativeDannies, my own small studio, and spent three years designing and coding websites and apps for clients from Melbourne to New York. That led to Nickelfox — a team ranked among Dribbble’s top 100 worldwide — and eventually to Toptal, where I’ve worked in the top 3% of freelance designers with teams like Oar Health, Thinking Machine, and Backgammon Galaxy.',
-    'Somewhere along the way I decided instinct wasn’t enough. I moved to Italy for an Information Engineering degree at the University of Padua on a full scholarship, wrote a thesis on AI systems for biological databases, and stayed for a funded research year building tools that working biologists actually use. Now I’m in Paris, doing a master’s in Human–Computer Interaction at Université Paris-Saclay and researching the future of collaborative workspaces in Wendy Mackay’s group.',
-    'The thread through all of it: I don’t hand off designs, I finish them. At Backgammon Galaxy I redesigned the mobile app, rebuilt the brand, created the design system — and then joined the codebase to close the gap between Figma and production myself. A design isn’t done when the mockup is approved. It’s done when it runs.',
-    'Off the clock, I’m a Counter-Strike player and an unapologetic esports spectator — if there’s a major on, I’ve probably rearranged my week around it.',
+  // Built for skimming: a one-line lead, four quick facts, then the
+  // story in short labelled pieces. **text** is set in bold.
+  lead: 'I’m a **product designer who also writes the front-end** — ten years of shipping real products, now doing HCI research in Paris.',
+  facts: [
+    { value: '10 years', label: 'designing and building products' },
+    { value: 'Top 3%', label: 'of designers on Toptal' },
+    { value: 'M.Sc. HCI', label: 'Université Paris-Saclay' },
+    { value: 'Paris', label: 'open to internships' },
+  ],
+  sections: [
+    {
+      label: 'How I started',
+      paragraphs: [
+        'In 2016, the way a lot of designers from engineering do: **building things first, and learning why they worked later.** I founded **CreativeDannies**, my own small studio, and spent three years designing and coding sites and apps for clients from Melbourne to New York.',
+        'That led to **Nickelfox**, a team ranked in Dribbble’s top 100 worldwide, and then to **Toptal**, where I work in the **top 3% of freelance designers** with teams like Oar Health, Thinking Machine and Backgammon Galaxy.',
+      ],
+    },
+    {
+      label: 'Why research',
+      paragraphs: [
+        'Somewhere along the way I decided **instinct wasn’t enough.** I moved to Italy for an **Information Engineering degree at the University of Padua** on a full scholarship, wrote my thesis on AI systems for biological databases, and stayed for a funded research year building tools that working biologists actually use.',
+        'Now I’m in Paris, doing a **master’s in Human–Computer Interaction at Université Paris-Saclay** and researching the future of collaborative workspaces in **Wendy Mackay’s group**.',
+      ],
+    },
+    {
+      label: 'How I work',
+      paragraphs: [
+        'I don’t hand off designs — **I finish them.** At Backgammon Galaxy I redesigned the mobile app, rebuilt the brand and created the design system, then **joined the codebase** to close the gap between Figma and production myself.',
+      ],
+      quote: 'A design isn’t done when the mockup is approved. It’s done when it runs.',
+    },
+    {
+      label: 'Off the clock',
+      paragraphs: [
+        'I play **Counter-Strike** and I’m an unapologetic esports spectator — if there’s a Major on, I’ve probably rearranged my week around it.',
+      ],
+    },
   ],
 };
 
